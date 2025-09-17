@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #102A43;
+  background: #F5F7FB;
+  min-height: 100dvh;
+}
+.app-header, .app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #1877F2;
+  color: #fff;
+}
+.app-header h1 { margin: 0; font-size: 20px; }
+.app-footer { justify-content: center; font-size: 12px; }
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(16,42,67,0.08);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+label { font-size: 16px; }
+
+input[type="number"], input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid #C5D1E6;
+  border-radius: 10px;
+  font-size: 18px;
+  width: 140px;
+}
+
+.btn {
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  border: 1px solid #C5D1E6;
+  background: #EEF3FF;
+}
+.btn.primary {
+  background: #1877F2;
+  color: #fff;
+  border-color: #1877F2;
+}
+.btn.hidden { display: none; }
+
+.stats { margin-top: 14px; color: #334E68; }
+
+.exercise-card .progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #486581;
+}
+
+.problem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 10px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.num, .sym {
+  font-size: 40px;
+  letter-spacing: 1px;
+}
+
+.sep {
+  grid-column: 1 / -1;
+  width: 100%;
+  border: none;
+  border-top: 2px solid #C5D1E6;
+  margin: 8px 0;
+}
+
+.answer-line {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.feedback {
+  margin-top: 10px;
+  min-height: 24px;
+  font-size: 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { filter: brightness(0.97); }
+}

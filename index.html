@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1877F2"/>
+  <title>Sumas y Restas 4 dígitos • Rai</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Sumas y Restas 4 dígitos</h1>
+    <button id="installBtn" class="btn hidden" aria-label="Instalar aplicación">Instalar</button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="view-start" class="view active" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">Inicio</h2>
+      <div class="card">
+        <div class="row">
+          <label><input type="checkbox" id="chkSuma" checked> Sumas</label>
+          <label><input type="checkbox" id="chkResta" checked> Restas</label>
+        </div>
+        <div class="row">
+          <label for="numItems">Cantidad de ejercicios</label>
+          <input id="numItems" type="number" min="5" max="100" value="10" inputmode="numeric">
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="noNegativos" checked> En restas, evitar negativos</label>
+        </div>
+        <button id="startBtn" class="btn primary">Empezar</button>
+      </div>
+
+      <div class="stats">
+        <div>Mejor puntaje: <span id="bestScore">0</span>%</div>
+        <div>Última sesión: <span id="lastSummary">sin datos</span></div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="view" aria-labelledby="titulo-ejercicio">
+      <h2 id="titulo-ejercicio">Ejercicio</h2>
+      <div class="card exercise-card">
+        <div class="progress">
+          <span id="progressText">1/10</span>
+          <span id="timer">00:00</span>
+        </div>
+        <div class="problem" aria-live="polite">
+          <div id="opA" class="num">0000</div>
+          <div id="opSymbol" class="sym">+</div>
+          <div id="opB" class="num">0000</div>
+          <hr class="sep"/>
+          <div class="answer-line">
+            <input id="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Respuesta">
+            <button id="checkBtn" class="btn primary">Comprobar</button>
+          </div>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="controls">
+          <button id="skipBtn" class="btn">Omitir</button>
+          <button id="homeBtn" class="btn">Inicio</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-results" class="view" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados</h2>
+      <div class="card">
+        <p id="summary"></p>
+        <div class="row">
+          <button id="retryBtn" class="btn primary">Repetir</button>
+          <button id="homeBtn2" class="btn">Inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Funciona offline. Hecho para Raimundo.</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
